@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratosphere | Premium Keyless Music</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="glass-nav">
+        <h1 class="logo">STRATOSPHERE</h1>
+        <div class="nav-buttons">
+            <button onclick="showTab('player')">Explore</button>
+            <button onclick="showTab('playlists')">Library</button>
+            <button onclick="showTab('settings')">Settings</button>
+            <button onclick="showTab('about')">Credits</button>
+        </div>
+    </nav>
+
+    <div id="player-tab" class="tab-content">
+        <canvas id="visualizer"></canvas>
+        <div class="search-wrap">
+            <input type="text" id="search-input" placeholder="Search the stratosphere...">
+        </div>
+        <div id="music-grid" class="grid"></div>
+    </div>
+
+    <div id="playlists-tab" class="tab-content" style="display:none;">
+        <h2>Saved Tracks</h2>
+        <div id="playlist-grid" class="grid"></div>
+    </div>
+
+    <div id="settings-tab" class="tab-content" style="display:none;">
+        <div class="glass-card">
+            <h2>Atmosphere Control</h2>
+            <div class="setting-item">
+                <label>Accent Color</label>
+                <input type="color" id="accent-picker" value="#3498db">
+            </div>
+            <div class="setting-item">
+                <label>Glass Blur</label>
+                <input type="range" id="blur-slider" min="0" max="30" value="15">
+            </div>
+            <hr>
+            <h3>Shortcuts: [Space] Play/Pause | [M] Mute | [L] Loop</h3>
+        </div>
+    </div>
+
+    <div id="about-tab" class="tab-content" style="display:none;">
+        <div class="glass-card docs">
+            <h2>Architecture</h2>
+            <p>Keyless music engine via Audiomack Proxy. No ads. No tracking.</p>
+        </div>
+    </div>
+
+    <div id="lyrics-overlay" class="glass-card lyrics-modal" style="display:none;">
+        <div class="modal-header">
+            <h3 id="lyrics-title">Lyrics</h3>
+            <button onclick="document.getElementById('lyrics-overlay').style.display='none'">×</button>
+        </div>
+        <pre id="lyrics-text"></pre>
+    </div>
+
+    <div class="footer-player glass-card">
+        <div class="mini-info">
+            <img src="https://via.placeholder.com/50" id="mini-art">
+            <div class="mini-text">
+                <span id="mini-title">Clear Skies</span>
+                <small id="mini-artist">Select a track</small>
+            </div>
+        </div>
+        <div class="player-core">
+            <input type="range" id="seek-bar" value="0" step="0.1">
+            <div class="core-buttons">
+                <audio id="main-audio" crossorigin="anonymous"></audio>
+                <button id="loop-btn" class="icon-btn">🔁</button>
+                <button id="lyrics-btn" class="icon-btn">📝</button>
+                <button id="download-btn" class="icon-btn">⬇️</button>
+                <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="1">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
